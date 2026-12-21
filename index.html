@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardápio Rubro Burger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: hamburgueria de bairro, direta, com fome
+   IDEA: o papel de bandeja da lanchonete: branco com textura vermelha
+   PICTURE: fotos reais dos lanches, grandes, em cards brancos
+   COLOUR and TYPE: branco dominante, vermelho #d62828, vinho #7a0e16, rosado #fde3e1; Anton + Barlow
+   LAYOUT: capa vinho com destaque, abas fixas, cards com foto, seleção flutuante */
+:root{color-scheme:light;--bg:#ffffff;--ink:#231416;--mute:#6e5a5c;--red:#d62828;--wine:#7a0e16;--rose:#fde3e1;--line:#f1dcdc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;background-color:#fff;background-image:radial-gradient(circle at 1px 1px,rgba(214,40,40,.13) 1.2px,transparent 1.6px),repeating-linear-gradient(45deg,rgba(214,40,40,.035) 0 12px,transparent 12px 24px);background-size:18px 18px,auto}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;margin:0;line-height:1;letter-spacing:.5px;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+.add,.bag,.sheet{display:none!important}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;color:#fff;background-color:var(--wine);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 10px,transparent 10px 20px),radial-gradient(circle at 85% 10%,#b31b25 0,transparent 55%),radial-gradient(circle at 0% 100%,#a3121d 0,transparent 50%);padding:26px max(5vw,18px) 34px;border-radius:0 0 28px 28px}
+.hero .wrap{max-width:900px;margin:0 auto;display:grid;gap:18px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
+.logo{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--red);border-radius:99px;padding:6px 14px 6px 8px;font-weight:700;font-size:14px;width:max-content}
+.logo span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red)}
+.hero h1{font-size:clamp(46px,10vw,72px);margin-top:12px}
+.hero h1 em{font-style:normal;color:#ffd4d0}
+.hero p{margin:8px 0 0;color:#ffe3e0;max-width:32ch;font-size:17px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:5px 12px;font-size:14px;white-space:nowrap}
+.feat{position:relative;border-radius:22px;overflow:hidden;background:#fff;border:6px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.35);transform:rotate(1.5deg)}
+.feat img{aspect-ratio:4/3;object-fit:cover;width:100%;border-radius:16px}
+.feat .tag{position:absolute;left:14px;bottom:14px;background:var(--red);color:#fff;border-radius:12px;padding:8px 12px;line-height:1.2}
+.feat .tag b{display:block;font-size:19px}
+.demo{font-size:13px;color:#f4b9b4;margin-top:8px}
+@media(max-width:640px){.hero .wrap{grid-template-columns:1fr}.feat{transform:none}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="logo"><span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11c0-5 18-5 18 0z" fill="#fff"/><rect x="2" y="12.5" width="20" height="2.5" rx="1.2" fill="#fff"/><path d="M3 16.5h18c0 3-18 3-18 0z" fill="#fff"/></svg></span>Cardápio digital</div>
+      <h1>Rubro <em>Burger</em></h1>
+      <p>Smash na chapa, pão brioche e batata frita na hora.</p>
+      <div class="meta">
+        <span class="pill" id="status">Aberto hoje</span>
+        <span class="pill">Mesa 07</span>
+        <span class="pill">Wi-Fi: rubro2026</span>
+      </div>
+      <div class="demo">Cardápio fictício para demonstração.</div>
+    </div>
+    <a class="feat" href="#combos" aria-label="Ver combos">
+      <img src="img/combo.jpg" alt="Dois hambúrgueres com batatas fritas em bandejas de madeira" width="480" height="360">
+      <div class="tag">Combo da casa<b>2 burgers + fritas</b></div>
+    </a>
+  </div>
+</header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:2px solid var(--rose)}
+.tabs .in{max-width:900px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,18px);scrollbar-width:none}
+.tabs .in::-webkit-scrollbar{display:none}
+.tab{flex:none;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:8px 16px;min-height:44px;font-weight:700;white-space:nowrap}
+.tab.on{background:var(--red);border-color:var(--red);color:#fff}
+.search{max-width:900px;margin:0 auto;padding:16px max(5vw,18px) 0}
+.search input{width:100%;font:inherit;font-size:16px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);min-height:48px}
+</style>
+<nav class="tabs" aria-label="Categorias"><div class="in" id="tabs"></div></nav>
+<div class="search"><input id="q" type="search" placeholder="Buscar lanche, bebida ou ingrediente" aria-label="Buscar no cardápio"></div>
+
+<style>
+main{max-width:900px;margin:0 auto;padding:4px max(5vw,18px) 120px}
+section.cat{scroll-margin-top:70px;padding-top:26px}
+.head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+section.cat h2{font-size:34px;color:var(--red)}
+.head p{margin:0;color:var(--mute);font-size:15px}
+.list{display:grid;gap:12px;margin-top:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr))}
+.item{display:grid;grid-template-columns:112px minmax(0,1fr);background:#fff;border:2px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 6px 18px rgba(122,14,22,.06)}
+.item img{width:112px;height:100%;min-height:128px;object-fit:cover;background:var(--rose)}
+.body{padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.body h3{margin:0;font-size:18px;line-height:1.2;font-weight:700}
+.body p{margin:0;color:var(--mute);font-size:14.5px;line-height:1.4}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;font-weight:600;padding:1px 9px;border-radius:99px;background:var(--rose);color:var(--wine);white-space:nowrap}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px}
+.price{font-weight:700;font-size:19px;color:var(--wine);white-space:nowrap}
+.add{min-width:44px;height:44px;border-radius:14px;border:0;background:var(--red);color:#fff;font-size:22px;font-weight:700;line-height:1;padding:0 12px}
+.add.in{background:var(--wine);font-size:15px}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+@media(min-width:700px){.item{grid-template-columns:140px minmax(0,1fr)}.item img{width:140px;min-height:150px}}
+</style>
+<main id="menu"></main>
+
+<style>
+footer{background:var(--wine);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 10px,transparent 10px 20px);color:#ffe3e0;padding:32px max(5vw,18px) 120px}
+footer .wrap{max-width:900px;margin:0 auto;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+footer h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;color:#fff;margin:0 0 6px}
+footer p{margin:0;font-size:15px}
+footer a{color:#fff;font-weight:700}
+.credits{max-width:900px;margin:22px auto 0;font-size:13px;color:#f0b3ad}
+.credits summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+</style>
+<footer>
+  <div class="wrap">
+    <div><h3>Horários</h3><p>Ter a qui: 18h às 23h<br>Sex e sáb: 18h às 0h<br>Dom: 18h às 23h · Segunda: fechado</p></div>
+    <div><h3>Delivery e contato</h3><p>Rua do Brioche, 77 · Centro<br>(11) 98888-0000</p></div>
+    <div><h3>Curtiu o lanche?</h3><p>Deixe sua avaliação, ajuda demais.<br><a href="https://www.google.com/search?q=avaliar+hamburgueria" rel="noopener">Avaliar no Google</a></p></div>
+  </div>
+  <details class="credits">
+    <summary>Créditos das fotos (Pexels)</summary>
+    <p>Natan Machado, Vinícius Caricatte, Ali Dashti, Sylwester Ficek, Valeria Boltneva, Mike C, Vladimir Srajber, Cristian Arteaga, Salman Khan, Eric Moura, Daniel Januario, Tomris, Oğuzhan Karataş, Ryutaro Tsukata, Shameel Mukkath e outros fotógrafos do Pexels. Imagens ilustrativas.</p>
+  </details>
+</footer>
+
+<style>
+.bag{position:fixed;left:50%;bottom:14px;transform:translateX(-50%) translateY(140%);width:min(560px,calc(100% - 24px));background:var(--red);color:#fff;border-radius:20px;padding:12px 12px 12px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 14px 30px rgba(122,14,22,.35);transition:transform .3s ease;z-index:10}
+.bag.show{transform:translateX(-50%)}
+.bag .t{flex:1;font-size:15px;line-height:1.3}
+.bag .t b{font-size:18px}
+.bag button{border:0;border-radius:14px;padding:10px 16px;min-height:44px;background:#fff;color:var(--red);font-weight:700;white-space:nowrap}
+.sheet{position:fixed;inset:0;background:rgba(40,6,10,.55);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.sheet.open{display:flex}
+.panel{background:#fff;width:min(560px,100%);max-height:85vh;overflow:auto;border-radius:24px 24px 0 0;padding:22px 20px 28px;border-top:6px solid var(--red)}
+.panel h2{font-size:32px;color:var(--red)}
+.panel .hint{color:var(--mute);font-size:14px;margin:6px 0 12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--ink);font-size:18px}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:20px;padding:14px 0}
+.close{width:100%;border:0;border-radius:14px;min-height:48px;background:var(--wine);color:#fff;font-weight:700}
+</style>
+<div class="bag" id="bag" aria-live="polite">
+  <div class="t"><span id="bagN">0 itens</span><br><b id="bagT">R$ 0,00</b></div>
+  <button id="open">Ver pedido</button>
+</div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Meu pedido">
+  <div class="panel">
+    <h2>Meu pedido</h2>
+    <p class="hint">Mostre esta tela no caixa ou ao atendente.</p>
+    <div id="rows"></div>
+    <div class="total"><span>Total estimado</span><span id="tot">R$ 0,00</span></div>
+    <button class="close" id="close">Voltar ao cardápio</button>
+  </div>
+</div>
+
+<script>
+{
+const cats=[
+ {id:'combos',n:'Combos',d:'Mais lanche, menos gasto.',it:[
+  ['Combo da casa','2 Smash Cheddar, 1 porção de fritas e 2 refrigerantes.',89.9,'combo',['Mais pedido']],
+  ['Combo Crispy','Crispy Chicken, fritas pequenas e refrigerante.',46.9,'crispy',[]]]},
+ {id:'burgers',n:'Burgers',d:'Pão brioche, blend 100% bovino na chapa.',it:[
+  ['Clássico','Burger 150 g, queijo prato, picles, alface e molho da casa.',32.9,'classico',[]],
+  ['Smash Cheddar','2 smash de 80 g com muito cheddar cremoso derretido.',34.9,'smash',['Mais pedido']],
+  ['Duplo Bacon','2 burgers de 120 g, cheddar, bacon crocante e maionese defumada.',42.9,'duplo',['Monstro']],
+  ['Bacon Barbecue','Burger 150 g, bacon, cebola crispy e barbecue da casa.',38.9,'bacon',[]]]},
+ {id:'frango',n:'Frango',d:'Empanado na hora, sempre crocante.',it:[
+  ['Crispy Chicken','Sobrecoxa empanada, alface, tomate e maionese de ervas.',33.9,'crispy',[]],
+  ['Chicken Picante','Frango crocante, salada de repolho e molho de pimenta.',35.9,'frango',['Picante']],
+  ['Tiras de frango','Porção com 10 tiras e dois molhos à escolha.',29.9,'tiras',['Serve 2']]]},
+ {id:'porcoes',n:'Batatas e porções',d:'Batata frita na hora, sequinha.',it:[
+  ['Fritas Cheddar e Bacon','Batata frita coberta com cheddar, bacon e barbecue.',27.9,'batata',['Serve 2']],
+  ['Fritas com costela','Batata frita com costela desfiada ao molho barbecue.',34.9,'fritas-cheddar',['Serve 2']]]},
+ {id:'bebidas',n:'Bebidas',d:'Geladas de verdade.',it:[
+  ['Refrigerante 600 ml','Cola, guaraná ou laranja.',9.9,'refri',[]],
+  ['Milkshake de morango','500 ml, sorvete de creme e calda de morango.',19.9,'milkshake',[]],
+  ['Limonada com hortelã','Feita na hora, 500 ml.',12.9,'limonada',[]],
+  ['Suco de manga','Natural, 400 ml.',13.9,'suco',[]],
+  ['Chopp pilsen','400 ml, tirado na hora.',14.9,'chopp',['+18']],
+  ['Água mineral','500 ml, com ou sem gás.',5.9,'agua',[]]]},
+ {id:'sobremesas',n:'Sobremesas',d:'Para fechar com chave de ouro.',it:[
+  ['Brownie da casa','Brownie de chocolate meio amargo com cookie.',16.9,'brownie',[]]]}
+];
+const items=[];cats.forEach(c=>c.it.forEach((x,i)=>items.push({id:c.id+'-'+i,c:c.id,n:x[0],d:x[1],p:x[2],img:x[3],t:x[4]})));
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+let sel={};try{sel=JSON.parse(localStorage.getItem('rubro-sel')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('rubro-sel',JSON.stringify(sel))}catch(e){}};
+const tabs=document.getElementById('tabs'),menu=document.getElementById('menu'),q=document.getElementById('q');
+tabs.innerHTML=cats.map(c=>`<button class="tab" data-c="${c.id}">${c.n}</button>`).join('');
+function render(){
+ const f=norm(q.value.trim());
+ const html=cats.map(c=>{
+  const its=items.filter(x=>x.c===c.id&&(!f||norm(x.n+' '+x.d).includes(f)));
+  if(!its.length)return '';
+  return `<section class="cat" id="${c.id}"><div class="head"><h2>${c.n}</h2><p>${c.d}</p></div><div class="list">${its.map(x=>{const n=sel[x.id]||0;return `<article class="item"><img src="img/${x.img}.jpg" alt="${esc(x.n)}" loading="lazy" width="140" height="150"><div class="body"><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>${x.t.length?`<div class="tags">${x.t.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:''}<div class="foot"><span class="price">${brl(x.p)}</span><button class="add${n?' in':''}" data-add="${x.id}" aria-label="Adicionar ${esc(x.n)}">${n?n+'×':'+'}</button></div></div></article>`}).join('')}</div></section>`;
+ }).join('');
+ menu.innerHTML=html||'<div class="empty">Nada encontrado. Tente outra palavra.</div>';
+ bag();
+}
+function bag(){
+ const ids=Object.keys(sel).filter(k=>sel[k]>0&&items.some(x=>x.id===k));
+ const n=ids.reduce((a,k)=>a+sel[k],0),t=ids.reduce((a,k)=>a+sel[k]*items.find(x=>x.id===k).p,0);
+ document.getElementById('bagN').textContent=n+(n===1?' item':' itens');
+ document.getElementById('bagT').textContent=brl(t);
+ document.getElementById('tot').textContent=brl(t);
+ document.getElementById('bag').classList.toggle('show',n>0);
+ document.getElementById('rows').innerHTML=ids.map(k=>{const x=items.find(i=>i.id===k);return `<div class="row"><span>${esc(x.n)}</span><div class="qty"><button data-m="${k}" aria-label="Menos">−</button><b>${sel[k]}</b><button data-p="${k}" aria-label="Mais">+</button></div><b>${brl(x.p*sel[k])}</b></div>`}).join('')||'<p class="hint">Nenhum item ainda.</p>';
+}
+menu.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;sel[b.dataset.add]=(sel[b.dataset.add]||0)+1;save();render()});
+document.getElementById('rows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.m||b.dataset.p;sel[k]=(sel[k]||0)+(b.dataset.m?-1:1);if(sel[k]<=0)delete sel[k];save();render()});
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;const s=document.getElementById(b.dataset.c);if(s)s.scrollIntoView({behavior:'smooth'})});
+q.addEventListener('input',render);
+const sheet=document.getElementById('sheet');
+document.getElementById('open').onclick=()=>sheet.classList.add('open');
+document.getElementById('close').onclick=()=>sheet.classList.remove('open');
+sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.classList.remove('open')});
+const spy=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){tabs.querySelectorAll('.tab').forEach(t=>{const on=t.dataset.c===en.target.id;t.classList.toggle('on',on);if(on)t.scrollIntoView({block:'nearest',inline:'center'})})}})},{rootMargin:'-80px 0px -70% 0px'});
+const watch=()=>{spy.disconnect();menu.querySelectorAll('section.cat').forEach(s=>spy.observe(s))};
+const mo=new MutationObserver(watch);mo.observe(menu,{childList:true});
+const d=new Date(),h=d.getHours(),wd=d.getDay();
+const open=wd!==1&&(h>=18||((wd===6||wd===0)&&h<1&&wd===6));
+document.getElementById('status').textContent=open?'Aberto agora':'Abre às 18h';
+render();watch();
+}
+</script>
+</body>
